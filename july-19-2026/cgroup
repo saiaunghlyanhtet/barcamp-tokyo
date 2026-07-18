@@ -1,0 +1,11 @@
+# Create a cgroup
+sudo mkdir /sys/fs/cgroup/demo
+
+# Limit to 50% of one CPU
+echo "50000 100000" | sudo tee /sys/fs/cgroup/demo/cpu.max
+
+# Limit memory to 100MB
+echo "100M" | sudo tee /sys/fs/cgroup/demo/memory.max
+
+# Add a process to the cgroup
+echo $$ | sudo tee /sys/fs/cgroup/demo/cgroup.procs

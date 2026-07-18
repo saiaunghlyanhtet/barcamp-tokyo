@@ -1,0 +1,15 @@
+# New PID + mount + UTS namespace, run bash
+# --fork is required: unshare(CLONE_NEWPID) does NOT move the calling
+# process itself into the new PID namespace (kernel special-case) — only
+# its children join it. Without --fork, `bash` would exec in place of
+# unshare and stay in the OLD PID namespace, so `ps aux` would NOT show
+# PID 1. --fork makes unshare fork a child first, and that child (bash)
+# becomes PID 1 in the new namespace.
+sudo unshare --pid --mount --uts --fork bash
+
+# Inside the new namespace:
+hostname sandbox
+hostname               # different from host
+ps aux                 # only sees itself as PID 1
+mount -t proc proc /proc
+ps aux                 # now proc reflects isolated view

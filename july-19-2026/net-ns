@@ -1,0 +1,5 @@
+sudo unshare --net bash
+# netns 20000 is ns generated from the above
+sudo ip link add veth1 netns 20000 type veth peer name veth2 netns 1
+
+
